@@ -1,0 +1,126 @@
+/* Idea Capture — injected UI. High z-index, isolated, dark theme. */
+
+.ic-bar {
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  z-index: 2147483647;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  background: #111111;
+  color: #ffffff;
+  border: 1px solid #2a2a2a;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 13px;
+  line-height: 1;
+  user-select: none;
+}
+.ic-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #e5484d;
+  box-shadow: 0 0 0 0 rgba(229, 72, 77, 0.6);
+  animation: ic-pulse 1.6s infinite;
+}
+@keyframes ic-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(229, 72, 77, 0.6); }
+  70% { box-shadow: 0 0 0 7px rgba(229, 72, 77, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(229, 72, 77, 0); }
+}
+.ic-title { font-weight: 600; }
+.ic-count { color: #9aa0a6; }
+
+.ic-btn {
+  appearance: none;
+  border: 1px solid #333;
+  background: #1c1c1c;
+  color: #fff;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-family: inherit;
+  cursor: pointer;
+}
+.ic-btn:hover { background: #262626; }
+.ic-box { border-color: #4dc47a; }
+.ic-done { background: #4dc47a; border-color: #4dc47a; color: #06210f; font-weight: 600; }
+.ic-done:hover { background: #3aad6a; }
+.ic-cancel { padding: 6px 8px; color: #9aa0a6; }
+
+/* draw overlay */
+.ic-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483646;
+  cursor: crosshair;
+  background: rgba(0, 0, 0, 0.08);
+}
+.ic-sel {
+  position: fixed;
+  display: none;
+  border: 2px solid #f5a623;
+  background: rgba(245, 166, 35, 0.12);
+  pointer-events: none;
+}
+
+/* note panel */
+.ic-panel {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2147483647;
+  width: min(460px, 92vw);
+  background: #111111;
+  color: #fff;
+  border: 1px solid #2a2a2a;
+  border-radius: 14px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+  padding: 12px;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.ic-panel-head { font-size: 13px; font-weight: 600; margin-bottom: 8px; }
+.ic-text {
+  width: 100%;
+  box-sizing: border-box;
+  background: #1c1c1c;
+  color: #fff;
+  border: 1px solid #333;
+  border-radius: 8px;
+  padding: 8px;
+  font-size: 13px;
+  font-family: inherit;
+  resize: vertical;
+}
+.ic-panel-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+.ic-spacer { flex: 1; }
+.ic-mic-state { font-size: 11px; color: #9aa0a6; }
+.ic-mic-on { background: #e5484d; border-color: #e5484d; }
+.ic-save { background: #4dc47a; border-color: #4dc47a; color: #06210f; font-weight: 600; }
+.ic-save:hover { background: #3aad6a; }
+
+.ic-toast {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2147483647;
+  background: #4dc47a;
+  color: #06210f;
+  font-weight: 600;
+  font-family: system-ui, sans-serif;
+  font-size: 13px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+}
