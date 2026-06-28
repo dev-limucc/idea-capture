@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "Idea Capture — point, speak, ship to Claude",
+  "version": "0.1.0",
+  "description": "Record a session of annotations across any website: draw a box, dictate or type a note, then download one bundle for Claude Code.",
+  "permissions": ["tabs", "storage", "scripting"],
+  "host_permissions": ["<all_urls>"],
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["widget.css"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "action": {
+    "default_title": "Idea Capture",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "commands": {
+    "toggle-session": {
+      "suggested_key": { "default": "Alt+Shift+I" },
+      "description": "Start / stop an Idea Capture session"
+    }
+  }
+}
