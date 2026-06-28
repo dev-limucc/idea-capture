@@ -19,17 +19,33 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   }
 });
 
-// Keyboard shortcut: tell the active tab to toggle its session.
+// Inject the content script on demand, then toggle. This makes the icon work
+// on tabs that were already open before the extension was installed/reloaded
+// (content scripts don't auto-inject into pre-existing tabs).
+async function toggleTab(tabId, url) {
+  // Chrome blocks scripting on chrome://, the Web Store, and the New Tab page.
+  if (!tabId || /^(chrome|edge|about|chrome-extension):/i.test(url || "")) {
+    return;
+  }
+  try {
+    await chrome.scripting.executeScript({ target: { tabId }, files: ["content.js"] });
+  } catch (e) {
+    // restricted page — nothing we can do
+    return;
+  }
+  // content.js is idempotent; this just flips the session on/off.
+  chrome.tabs.sendMessage(tabId, { type: "TOGGLE_SESSION" }, () => void chrome.runtime.lastError);
+}
+
+// Keyboard shortcut.
 chrome.commands.onCommand.addListener((command) => {
   if (command !== "toggle-session") return;
   chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
-    if (tabs[0]) chrome.tabs.sendMessage(tabs[0].id, { type: "TOGGLE_SESSION" });
+    if (tabs[0]) toggleTab(tabs[0].id, tabs[0].url);
   });
 });
 
-// Toolbar icon click also toggles.
+// Toolbar icon click.
 chrome.action.onClicked.addListener((tab) => {
-  if (tab && tab.id != null) {
-    chrome.tabs.sendMessage(tab.id, { type: "TOGGLE_SESSION" });
-  }
+  if (tab && tab.id != null) toggleTab(tab.id, tab.url);
 });
